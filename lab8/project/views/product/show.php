@@ -1,0 +1,1 @@
+<span class="tag">Карточка товара</span><h1><?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?></h1><article class="card detail"><p><?= htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8') ?></p><strong><?= number_format($product['price'], 0, ',', ' ') ?> ₽</strong></article><a class="more" href="index.php?route=/products">← Вернуться в каталог</a>
