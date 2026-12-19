@@ -2,10 +2,11 @@
 declare(strict_types=1);
 require_once __DIR__ . '/factory/Models/User.php';
 require_once __DIR__ . '/factory/Models/UserFactory.php';
+require_once __DIR__ . '/factory/Models/StandardUserFactory.php';
 
 use Lab2\Factory\Models\UserFactory;
 
-$factory = new UserFactory();
+$factory = new StandardUserFactory();
 $users = [
     $factory->create('Анна Морозова', 'anna@example.test'),
     $factory->create('Павел Орлов', 'pavel@example.test'),
