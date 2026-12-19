@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UML — лабораторная №5</title><link rel="stylesheet" href="css/news.css"></head><body><main class="wrap"><a class="back" href="../index.html">← Все лабораторные</a><header><span>Лабораторная работа №5</span><h1>XML и RSS</h1><p>NewsDB использует DOMDocument для формирования RSS 2.0.</p></header><section class="panel"><pre>@startuml
+class NewsDB {
+  +RSS_NAME: string
+  +RSS_TITLE: string
+  +RSS_LINK: string
+  +createRss(): bool
+  +getNews(): array
+}
+NewsDB ..> DOMDocument : creates RSS XML
+@enduml</pre><a href="news-diagram.puml">Исходник PlantUML</a></section><p><a href="news.php">Открыть страницу новостей →</a></p></main></body></html>
