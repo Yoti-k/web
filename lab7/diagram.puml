@@ -1,0 +1,11 @@
+@startuml
+actor Visitor
+component "registration.php" as Form
+component "captcha.php" as Captcha
+database "PHP Session" as Session
+Visitor --> Form : submits form
+Form --> Session : reads expected code
+Visitor --> Captcha : requests image
+Captcha --> Session : stores random code
+Captcha --> Visitor : PNG image
+@enduml
