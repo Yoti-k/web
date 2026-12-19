@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UML — лабораторная №6</title><link rel="stylesheet" href="css/news.css"></head><body><main class="wrap"><a class="back" href="../index.html">← Все лабораторные</a><header><span>Лабораторная работа №6</span><h1>Диаграмма классов</h1><p>NewsDB реализует INewsDB и использует PDO для SQLite.</p></header><section class="panel"><pre>@startuml
+interface INewsDB
+class NewsDB {
+  -_db: PDO
+  +__construct(file)
+  -initialize(): void
+  +getCategories(): array
+  +getIterator(): Traversable
+  +saveNews(...): bool
+  +getNews(): array
+  +deleteNews(id): bool
+}
+NewsDB ..|> INewsDB
+NewsDB ..|> IteratorAggregate
+@enduml</pre><a href="news-diagram.puml">Исходник PlantUML</a></section><p><a href="news.php">Открыть новостную ленту →</a></p></main></body></html>
