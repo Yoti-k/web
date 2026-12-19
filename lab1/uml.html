@@ -1,38 +1,4 @@
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UML — лабораторная №1</title><link rel="stylesheet" href="css/lab1.css"></head>
-<body><main class="page"><a class="back-link" href="../index.html">← Все лабораторные</a><header class="page-header"><p class="eyebrow">Лабораторная работа №1</p><h1>UML-диаграмма классов</h1><p>Связи наследования и реализации интерфейса между классами.</p></header><section class="section"><pre class="plantuml">@startuml
-skinparam classAttributeIconSize 0
-skinparam class {
-  BackgroundColor #F7F8FF
-  BorderColor #536Dfe
-  ArrowColor #536Dfe
-}
-abstract class AbstractUser {
-  {abstract} +showInfo(): string
-}
-interface SuperUserInterface {
-  +getInfo(): array
-}
-class User {
-  +name: string
-  +login: string
-  -password: string
-  {static} +userCount: int
-  +__construct(name, login, password)
-  #register(): void
-  +showInfo(): string
-  +__destruct()
-}
-class SuperUser {
-  +role: string
-  {static} +superUserCount: int
-  +__construct(name, login, password, role)
-  #register(): void
-  +showInfo(): string
-  +getInfo(): array
-}
-AbstractUser &lt;|-- User
-User &lt;|-- SuperUser
-SuperUser ..|&gt; SuperUserInterface
-@enduml</pre><p>Исходник диаграммы: <a href="users-diagram.puml">users-diagram.puml</a>. Его можно открыть в PlantUML для получения графического изображения.</p></section><footer><a href="users.php">Перейти к демонстрации классов →</a></footer></main></body></html>
+<body><main class="page"><a class="back-link" href="../index.html">← Все лабораторные</a><header class="page-header"><p class="eyebrow">Лабораторная работа №1</p><h1>UML-диаграмма классов</h1><p>Связи наследования и реализации интерфейса между классами.</p></header><section class="section"><img src="uml.svg" alt="UML-диаграмма классов AbstractUser, User, SuperUser и SuperUserInterface" style="display:block;width:100%;height:auto"><p>Исходник диаграммы: <a href="users-diagram.puml">users-diagram.puml</a>. Диаграмма показывает абстрактный базовый класс, наследование и реализацию интерфейса.</p></section><footer><a href="users.php">Перейти к демонстрации классов →</a></footer></main></body></html>
