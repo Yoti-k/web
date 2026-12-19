@@ -5,6 +5,8 @@ require_once __DIR__ . '/INewsDB.class.php';
 /** Хранилище новостей на PDO с драйвером SQLite. */
 final class NewsDB implements INewsDB, IteratorAggregate
 {
+    public const RSS_TITLE = 'Новостная лента учебного проекта';
+    public const RSS_LINK = 'https://yoti1.xsph.ru/lab6/news.php';
     private PDO $_db;
 
     public function __construct(string $file = __DIR__ . '/data/news.db')
@@ -60,6 +62,35 @@ final class NewsDB implements INewsDB, IteratorAggregate
     public function getIterator(): Traversable
     {
         return new ArrayIterator($this->getCategories());
+    }
+
+
+    /** Формирует RSS 2.0 из записей, полученных через PDO. */
+    public function createRss(): bool
+    {
+        if (!class_exists(DOMDocument::class)) {
+            throw new RuntimeException('Для создания RSS требуется расширение DOM.');
+        }
+        $xml = new DOMDocument('1.0', 'UTF-8');
+        $xml->formatOutput = true;
+        $rss = $xml->createElement('rss');
+        $rss->setAttribute('version', '2.0');
+        $channel = $xml->createElement('channel');
+        $channel->appendChild($xml->createElement('title', self::RSS_TITLE));
+        $channel->appendChild($xml->createElement('link', self::RSS_LINK));
+        $channel->appendChild($xml->createElement('description', 'Последние публикации учебного сайта.'));
+        $channel->appendChild($xml->createElement('language', 'ru'));
+        foreach ($this->getNews() as $news) {
+            $item = $xml->createElement('item');
+            $item->appendChild($xml->createElement('title'))->appendChild($xml->createTextNode($news['title']));
+            $item->appendChild($xml->createElement('link', self::RSS_LINK . '#news-' . (int)$news['id']));
+            $item->appendChild($xml->createElement('description'))->appendChild($xml->createTextNode($news['description']));
+            $item->appendChild($xml->createElement('category'))->appendChild($xml->createTextNode($news['category']));
+            $channel->appendChild($item);
+        }
+        $rss->appendChild($channel);
+        $xml->appendChild($rss);
+        return $xml->save(__DIR__ . '/rss.xml') !== false;
     }
 
     public function saveNews(string $title, string $category, string $description): bool
