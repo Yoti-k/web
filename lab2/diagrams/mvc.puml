@@ -1,0 +1,14 @@
+@startuml
+class Users {
+  +all(): list<User>
+}
+class User {
+  +name: string
+  +email: string
+}
+class MarkdownView {
+  +render(users: list<User>): string
+}
+Users ..> User : creates
+MarkdownView ..> User : displays
+@enduml
