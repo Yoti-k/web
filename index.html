@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторные работы по веб-программированию">
+  <title>Веб-программирование — лабораторные работы</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">WEB<span>LAB</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">◐</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">Учебный проект · PHP</p>
+      <h1>Лабораторные работы</h1>
+      <p class="lead">Практические задания по веб-программированию. Исходный код, демонстрации и диаграммы собраны в одном месте.</p>
+    </section>
+    <section class="labs-grid" aria-label="Список лабораторных работ">
+      <article class="lab-card is-ready">
+        <div class="card-top"><span class="lab-number">01</span><span class="status">Готовится к проверке</span></div>
+        <h2>Классы и интерфейсы</h2>
+        <p>Основы объектно-ориентированного программирования в PHP: классы, наследование, интерфейсы и пространства имён.</p>
+        <a class="card-link" href="lab1/users.php">Открыть лабораторную <span>→</span></a>
+        <a class="secondary-link" href="lab1/uml.html">UML-диаграмма</a>
+      </article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">02</span><span class="status">В разработке</span></div><h2>Шаблоны проектирования</h2><p>Singleton, Factory Method и представление данных.</p><span class="muted">Материалы появятся после подготовки</span></article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">03</span><span class="status">В разработке</span></div><h2>ООП и SQLite</h2><p>Работа с базой данных и объектной моделью приложения.</p><span class="muted">Материалы появятся после подготовки</span></article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">04</span><span class="status">В разработке</span></div><h2>Standard PHP Library</h2><p>Итераторы и стандартные интерфейсы SPL.</p><span class="muted">Материалы появятся после подготовки</span></article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">05</span><span class="status">В разработке</span></div><h2>Обработка XML</h2><p>Формирование XML-документов и RSS-ленты.</p><span class="muted">Материалы появятся после подготовки</span></article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">06</span><span class="status">В разработке</span></div><h2>PHP Data Objects</h2><p>Подключение к базе данных через PDO.</p><span class="muted">Материалы появятся после подготовки</span></article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">07</span><span class="status">В разработке</span></div><h2>Библиотека GD</h2><p>Графика на стороне сервера и обработка изображений.</p><span class="muted">Материалы появятся после подготовки</span></article>
+      <article class="lab-card is-pending"><div class="card-top"><span class="lab-number">08</span><span class="status">В разработке</span></div><h2>MVC-фреймворк</h2><p>Маршрутизация, контроллеры, модели и представления.</p><span class="muted">Материалы появятся после подготовки</span></article>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Учебный проект по дисциплине «Веб-программирование»</div></footer>
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('weblab-theme');
+    if (saved === 'dark') document.body.classList.add('dark');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('weblab-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
