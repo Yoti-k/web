@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $expected = (string)($_SESSION['captcha_code'] ?? '');
     unset($_SESSION['captcha_code']);
 
-    if ($name === '' || mb_strlen($name) < 2) {
+    if ($name === '' || preg_match('/^.{2,}$/u', $name) !== 1) {
         $errors[] = 'Введите имя (не менее двух символов).';
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
