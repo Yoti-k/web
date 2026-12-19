@@ -4,7 +4,7 @@ require_once __DIR__ . '/factory/Models/User.php';
 require_once __DIR__ . '/factory/Models/UserFactory.php';
 require_once __DIR__ . '/factory/Models/StandardUserFactory.php';
 
-use Lab2\Factory\Models\UserFactory;
+use Lab2\Factory\Models\StandardUserFactory;
 
 $factory = new StandardUserFactory();
 $users = [
