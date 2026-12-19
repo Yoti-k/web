@@ -124,6 +124,7 @@ final class NewsDB implements INewsDB, IteratorAggregate
         $channel->appendChild($xml->createElement('link', self::RSS_LINK));
         $channel->appendChild($xml->createElement('description', 'Последние публикации учебного сайта.'));
         $channel->appendChild($xml->createElement('language', 'ru'));
+        $channel->appendChild($xml->createElement('generator', self::RSS_NAME));
         foreach ($this->getNews() as $news) {
             $item = $xml->createElement('item');
             $item->appendChild($xml->createElement('title'))->appendChild($xml->createTextNode($news['title']));
