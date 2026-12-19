@@ -1,11 +1,16 @@
 @startuml
+abstract class UserFactory {
+  {abstract} #createUser(name, email, role): User
+  +create(name, email, role): User
+}
+class StandardUserFactory {
+  #createUser(name, email, role): User
+}
 class User {
   +name: string
   +email: string
   +role: string
 }
-class UserFactory {
-  +create(name: string, email: string, role: string): User
-}
-UserFactory ..> User : creates
+UserFactory <|-- StandardUserFactory
+StandardUserFactory ..> User : creates
 @enduml
