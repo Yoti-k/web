@@ -6,9 +6,16 @@ class User {
   +name: string
   +email: string
 }
+class UsersController {
+  -model: Users
+  -view: MarkdownView
+  +index(): string
+}
 class MarkdownView {
   +render(users: list<User>): string
 }
+UsersController --> Users : requests data
+UsersController --> MarkdownView : renders
 Users ..> User : creates
 MarkdownView ..> User : displays
 @enduml
