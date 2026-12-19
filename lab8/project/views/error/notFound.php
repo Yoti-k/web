@@ -1,0 +1,1 @@
+<span class="tag">Ошибка 404</span><h1><?= htmlspecialchars((string)($title ?? 'Страница не найдена'), ENT_QUOTES, 'UTF-8') ?></h1><p><?= htmlspecialchars((string)($message ?? 'Запрошенная страница не существует.'), ENT_QUOTES, 'UTF-8') ?></p><a class="more" href="index.php">На главную →</a>
