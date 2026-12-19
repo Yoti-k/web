@@ -18,7 +18,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          server-dir: ./
+          server-dir: domains/yoti1.xsph.ru/public_html/
           local-dir: ./
           exclude: |
             **/.git*
