@@ -1,0 +1,17 @@
+@startuml
+interface INewsDB {
+  +saveNews(title: string, category: string, description: string): bool
+  +getNews(): array
+  +deleteNews(id: int): bool
+}
+class NewsDB {
+  -_db: SQLite3
+  +__construct(file: string)
+  -initialize(): void
+  +getCategories(): array
+  +saveNews(title, category, description): bool
+  +getNews(): array
+  +deleteNews(id): bool
+}
+NewsDB ..|> INewsDB
+@enduml
