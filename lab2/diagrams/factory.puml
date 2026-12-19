@@ -1,0 +1,11 @@
+@startuml
+class User {
+  +name: string
+  +email: string
+  +role: string
+}
+class UserFactory {
+  +create(name: string, email: string, role: string): User
+}
+UserFactory ..> User : creates
+@enduml
