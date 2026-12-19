@@ -36,7 +36,11 @@ final class NewsDB implements INewsDB
         $count = (int)$this->_db->querySingle('SELECT COUNT(*) FROM categories');
         if ($count === 0) {
             $insert = $this->_db->prepare('INSERT INTO categories(name) VALUES (:name)');
-            foreach (['Новости университета', 'Технологии', 'События', 'Объявления'] as $name) {
+            $categories = file(__DIR__ . '/news.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+            if ($categories === []) {
+                $categories = ['Новости университета', 'Технологии', 'События', 'Объявления'];
+            }
+            foreach (array_unique(array_map('trim', $categories)) as $name) {
                 $insert->bindValue(':name', $name, SQLITE3_TEXT);
                 $insert->execute();
                 $insert->reset();
