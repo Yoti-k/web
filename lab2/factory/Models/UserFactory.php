@@ -3,11 +3,13 @@ declare(strict_types=1);
 
 namespace Lab2\Factory\Models;
 
-/** Фабрика создаёт объекты пользователей, скрывая детали создания. */
-final class UserFactory
+/** Абстрактный создатель: определяет фабричный метод и общую операцию. */
+abstract class UserFactory
 {
+    abstract protected function createUser(string $name, string $email, string $role): User;
+
     public function create(string $name, string $email, string $role = 'Пользователь'): User
     {
-        return new User($name, $email, $role);
+        return $this->createUser($name, $email, $role);
     }
 }
