@@ -1,0 +1,21 @@
+@startuml
+interface INewsDB
+class NewsDB {
+  -_db: SQLite3
+  +getIterator(): Traversable
+  +getCategories(): array
+}
+class NumbersSquared {
+  -start: int
+  -end: int
+  -current: int
+  +rewind(): void
+  +valid(): bool
+  +next(): void
+  +key(): int
+  +current(): int
+}
+NewsDB ..|> INewsDB
+NewsDB ..|> IteratorAggregate
+NumbersSquared ..|> Iterator
+@enduml
