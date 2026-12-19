@@ -5,6 +5,7 @@ require_once __DIR__ . '/INewsDB.class.php';
 /** Хранилище новостей на PDO с драйвером SQLite. */
 final class NewsDB implements INewsDB, IteratorAggregate
 {
+    public const DB_NAME = 'news.db';
     public const RSS_TITLE = 'Новостная лента учебного проекта';
     public const RSS_LINK = 'https://yoti1.xsph.ru/lab6/news.php';
     private PDO $_db;
