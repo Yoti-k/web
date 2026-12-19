@@ -1,0 +1,11 @@
+@startuml
+class Settings {
+  - {static} instance: ?Settings
+  - values: array
+  - __construct()
+  + {static} getInstance(): Settings
+  + set(key: string, value: mixed): void
+  + get(key: string): mixed
+  + all(): array
+}
+@enduml
