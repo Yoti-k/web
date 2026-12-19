@@ -1,0 +1,19 @@
+{
+  "name": "yoti-k/web-programming-labs",
+  "description": "Учебные лабораторные работы по веб-программированию",
+  "type": "project",
+  "require": {
+    "php": "^8.2"
+  },
+  "require-dev": {
+    "smeghead/php-class-diagram": "^1.6"
+  },
+  "scripts": {
+    "diagram:lab1": "php-class-diagram lab1/MyProject/Classes",
+    "diagram:lab2": "php-class-diagram lab2"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {}
+  }
+}
