@@ -5,6 +5,7 @@ require_once __DIR__ . '/INewsDB.class.php';
 /** Реализация хранилища новостей на SQLite3. */
 final class NewsDB implements INewsDB
 {
+    public const DB_NAME = 'news.db';
     private SQLite3 $_db;
 
     public function __construct(string $file = __DIR__ . '/data/news.db')
