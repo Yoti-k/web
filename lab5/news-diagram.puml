@@ -1,0 +1,10 @@
+@startuml
+class NewsDB {
+  +RSS_NAME: string
+  +RSS_TITLE: string
+  +RSS_LINK: string
+  +createRss(): bool
+  +getNews(): array
+}
+NewsDB ..> DOMDocument : creates RSS XML
+@enduml
