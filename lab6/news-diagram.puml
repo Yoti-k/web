@@ -1,0 +1,17 @@
+@startuml
+interface INewsDB {
+  +saveNews(title, category, description): bool
+  +getNews(): array
+  +deleteNews(id): bool
+}
+class NewsDB {
+  -_db: PDO
+  +getCategories(): array
+  +getIterator(): Traversable
+  +saveNews(...): bool
+  +getNews(): array
+  +deleteNews(id): bool
+}
+NewsDB ..|> INewsDB
+NewsDB ..|> IteratorAggregate
+@enduml
