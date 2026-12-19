@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= htmlspecialchars((string)($title ?? 'MVC приложение'), ENT_QUOTES, 'UTF-8') ?></title><link rel="stylesheet" href="project/webroot/css/styles.css"></head>
+<body><header class="top"><div class="container"><a class="brand" href="index.php">YOTI / MVC</a><nav><a href="index.php">Главная</a><a href="index.php?route=/products">Каталог</a></nav></div></header><main class="container content"><?= $content ?></main><footer><div class="container">Учебный пример собственного MVC-фреймворка на PHP</div></footer></body></html>
