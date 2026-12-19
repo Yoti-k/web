@@ -3,7 +3,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/NewsDB.class.php';
 
 $db = new NewsDB();
-$db->createRss();
 $message = '';
 if (isset($_GET['delete'])) {
     $id = filter_input(INPUT_GET, 'delete', FILTER_VALIDATE_INT);
@@ -19,6 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = (string)($_POST['description'] ?? '');
     $message = $db->saveNews($title, $category, $description) ? 'Новость успешно добавлена.' : 'Проверьте заполнение формы.';
 }
+$db->createRss();
 $categories = $db->getCategories();
 $news = $db->getNews();
 function e(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
