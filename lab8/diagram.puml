@@ -1,0 +1,34 @@
+@startuml
+class Router {
+  -routes: array
+  +get(route, handler): void
+  +dispatch(route): void
+}
+abstract class Controller {
+  #view: View
+  #render(template, data): void
+}
+class View {
+  +render(template, data): void
+}
+class HomeController {
+  +index(): void
+}
+class ProductController {
+  +index(): void
+  +show(): void
+}
+class Page {
+  +all(): array
+}
+class Product {
+  +all(): array
+  +find(id): ?array
+}
+Router ..> Controller
+Controller --> View
+HomeController --|> Controller
+ProductController --|> Controller
+HomeController ..> Page
+ProductController ..> Product
+@enduml
