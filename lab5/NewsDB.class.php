@@ -5,6 +5,7 @@ require_once __DIR__ . '/INewsDB.class.php';
 /** Реализация хранилища новостей на SQLite3. */
 final class NewsDB implements INewsDB, IteratorAggregate
 {
+    public const DB_NAME = 'news.db';
     public const RSS_NAME = 'Yoti Web Lab News';
     public const RSS_TITLE = 'Новостная лента учебного проекта';
     public const RSS_LINK = 'https://yoti1.xsph.ru/lab5/news.php';
